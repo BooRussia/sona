@@ -1,0 +1,63 @@
+{
+  "name": "Sona",
+  "wordmark": "SONA",
+  "wordmarkAccent": {
+    "letter": "O",
+    "index": 1,
+    "color": "#2de2f0",
+    "note": "All-caps SONA in the display font with wide wordmark tracking; S, N, A are foreground white (#ffffff) and the central O lights up in Signal Cyan (#2de2f0) — the aperture/signal mark. Crisp, no glow."
+  },
+  "tagline": "BRING YOUR VOICE ONLINE.",
+  "taglineAlternates": [
+    "THE VOICE LAYER FOR YOUR MACHINE.",
+    "ONE KEY. EVERY FIELD.",
+    "SPEAK. AND IT'S DONE."
+  ],
+  "descriptor": "A macOS menu-bar voice instrument. Speak to dictate into any field, or command your Mac. Powered by xAI Grok. Bring your own key.",
+  "supportLine": "⌥SPACE — LISTENING.",
+  "nameplate": "PROGRAM 01 · ⌥SPACE · v0.1.0",
+  "colors": {
+    "bg": "#000000",
+    "bgElevated": "#0a0a0c",
+    "fg": "#ffffff",
+    "fgMuted": "#8a8f98",
+    "line": "#1c1c20",
+    "lineActive": "#232a2d",
+    "accent": "#2de2f0",
+    "accent2": "#2de2f0",
+    "states": {
+      "listening": "#2de2f0",
+      "thinking": "#e0a23b",
+      "error": "#ff4d4d",
+      "idle": "#8a8f98"
+    }
+  },
+  "fonts": {
+    "display": "\"Helvetica Neue\", -apple-system, system-ui, Arial, sans-serif",
+    "body": "-apple-system, system-ui, \"Helvetica Neue\", Arial, sans-serif",
+    "mono": "ui-monospace, \"SF Mono\", Menlo, monospace"
+  },
+  "tracking": {
+    "kicker": "0.28em",
+    "headline": "0.02em",
+    "wordmark": "0.18em",
+    "mono": "0.08em"
+  },
+  "logo": {
+    "motif": "waveform",
+    "description": "The Signal Lock. A 1px hairline <circle> (the listening aperture) with a horizontal voice-envelope waveform lancing through its center: round-capped vertical <rect> bars (rx ~1) on a shared baseline, heights tracing a symmetric STT level meter that peaks at center — reference profile for 7 bars 2-5-9-14-9-5-2. The tallest center bar is Signal Cyan #2de2f0; the rest are fg #ffffff, stepping down so sound reads as decaying toward the edges. A single hairline runs through the bar midpoints as the carrier trace. Optional outer concentric ring at 20% opacity = signal-radius marker; optional single-stop cyan glow filter is the only enhancement (no gradients). Built on an 8px grid. Hero: full circle + 7–24 bars. App icon: waveform in circle on #000000. Favicon / 16px menu bar: drop the circle, keep 3–5 bars with the center one cyan. Idle = bars flattened to the baseline; listening = full envelope."
+  },
+  "telemetry": [
+    { "label": "LATENCY", "value": "<1s" },
+    { "label": "LANGUAGES", "value": "25+" },
+    { "label": "VOICES", "value": "5" },
+    { "label": "FOOTPRINT", "value": "1.1MB" },
+    { "label": "HOTKEY", "value": "⌥SPACE" },
+    { "label": "PLATFORM", "value": "macOS 14+" },
+    { "label": "SILICON", "value": "APPLE" },
+    { "label": "VERSION", "value": "0.1.0" }
+  ],
+  "voices": ["ARA", "EVE", "LEO", "REX", "SAL"],
+  "voice": "Instrument-grade and precise (exact claims, real numbers, no superlatives); calm declarative authority that lets the black space carry weight; operator-respectful, plain second person — your key, your audio path, your clipboard preserved.",
+  "disclaimer": "Independent project. Not affiliated with, endorsed by, or sponsored by SpaceX or xAI. \"Grok\" is a trademark of xAI; \"SpaceX\" is a trademark of Space Exploration Technologies Corp. Bring your own xAI API key (console.x.ai). Audio is streamed to xAI for transcription; the app ships no analytics and preserves your clipboard when inserting text."
+}

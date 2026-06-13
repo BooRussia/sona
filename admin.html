@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>SONA · Admin Console</title>
+  <meta name="description" content="Sona subscriber admin console." />
+  <link rel="stylesheet" href="admin.css" />
+  <script>document.documentElement.className = "js";</script>
+</head>
+<body>
+  <!-- ============================================================ TOP BAR -->
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="topbar__brand">
+        <!-- Signal Lock mark: hairline aperture + voice-envelope waveform -->
+        <span class="mark mark--bar" aria-hidden="true">
+          <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1" opacity="0.55"/>
+            <g fill="currentColor">
+              <rect x="6"  y="14.5" width="2" height="3"  rx="1"/>
+              <rect x="9.5" y="11"  width="2" height="10" rx="1"/>
+              <rect x="13" y="7"    width="2" height="18" rx="1"/>
+              <rect x="16.5" y="4.5" width="2" height="23" rx="1" fill="#2de2f0"/>
+              <rect x="20" y="7"    width="2" height="18" rx="1"/>
+              <rect x="23.5" y="11" width="2" height="10" rx="1"/>
+              <rect x="27" y="14.5" width="2" height="3"  rx="1"/>
+            </g>
+          </svg>
+        </span>
+        <span class="wordmark wordmark--bar">S<span class="wm-accent">O</span>NA</span>
+      </div>
+
+      <div class="topbar__meta mono">
+        <span class="topbar__seg">SUBSCRIBERS</span>
+        <span class="topbar__div" aria-hidden="true">·</span>
+        <span class="topbar__seg topbar__seg--accent">ADMIN</span>
+      </div>
+    </div>
+    <div class="topbar__scan" aria-hidden="true"></div>
+  </header>
+
+  <main class="console">
+
+    <!-- ============================================================ LOCKED -->
+    <section id="locked-view" class="lock" aria-labelledby="lock-heading">
+      <form id="unlock-form" class="lock__card" autocomplete="off" novalidate>
+        <p class="lock__kicker mono">SECURE ACCESS · PROGRAM 01</p>
+        <h1 id="lock-heading" class="lock__heading">Admin access</h1>
+        <p class="lock__lead">Enter the admin token to view the subscriber list. The token is held only for this session and is never stored on disk.</p>
+
+        <label class="field">
+          <span class="field__label mono">ADMIN TOKEN</span>
+          <input
+            id="token-input"
+            class="field__input mono"
+            type="password"
+            name="token"
+            inputmode="text"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            placeholder="••••••••••••"
+            aria-describedby="lock-error"
+            required
+          />
+        </label>
+
+        <p id="lock-error" class="lock__error" role="alert" hidden></p>
+
+        <button id="unlock-btn" class="pill pill--accent pill--block" type="submit">
+          <span class="pill__dot" aria-hidden="true"></span>
+          <span class="pill__label">Unlock</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- ============================================================ UNLOCKED -->
+    <section id="unlocked-view" class="dash" aria-labelledby="dash-heading" hidden>
+      <!-- telemetry header -->
+      <div class="dash__head">
+        <div class="dash__title">
+          <p class="dash__kicker mono">SUBSCRIBER REGISTRY</p>
+          <h1 id="dash-heading" class="dash__heading">Subscribers</h1>
+        </div>
+
+        <div class="stats" aria-label="Subscriber telemetry">
+          <div class="stat">
+            <span class="stat__label mono">TOTAL</span>
+            <span class="stat__value mono" id="stat-total">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat__label mono">LATEST SIGNUP</span>
+            <span class="stat__value mono" id="stat-latest">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- control bar -->
+      <div class="dash__controls">
+        <div class="controls__group">
+          <button id="refresh-btn" class="pill" type="button">
+            <span class="pill__label">Refresh</span>
+          </button>
+          <button id="copy-btn" class="pill" type="button">
+            <span class="pill__label">Copy all emails</span>
+          </button>
+          <button id="csv-btn" class="pill pill--accent" type="button">
+            <span class="pill__label">Download CSV</span>
+          </button>
+        </div>
+        <button id="lock-btn" class="pill pill--ghost" type="button">
+          <span class="pill__label">Lock</span>
+        </button>
+      </div>
+
+      <!-- table -->
+      <div class="dash__tablewrap">
+        <table class="reg" id="reg-table">
+          <thead>
+            <tr>
+              <th class="reg__num mono" scope="col">#</th>
+              <th class="mono" scope="col">EMAIL</th>
+              <th class="mono" scope="col">SOURCE</th>
+              <th class="mono" scope="col">SIGNED UP</th>
+            </tr>
+          </thead>
+          <tbody id="reg-body"><!-- rows injected --></tbody>
+        </table>
+
+        <p id="empty-state" class="dash__empty mono" hidden>NO SUBSCRIBERS YET.</p>
+      </div>
+    </section>
+
+    <!-- live status line, shared across views -->
+    <p id="status" class="status mono" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="foot">
+    <span class="mono">SONA · ADMIN CONSOLE · v0.1.0</span>
+  </footer>
+
+  <script src="admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sona app icon">
+  <title>Sona — app icon</title>
+  <defs>
+    <!-- Subtle near-black vertical gradient for the icon plate -->
+    <linearGradient id="iconPlate" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%"  stop-color="#141418"/>
+      <stop offset="38%" stop-color="#0a0a0c"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <!-- Radial cyan glow behind the mark, <=8% -->
+    <radialGradient id="iconGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"  stop-color="#2de2f0" stop-opacity="0.08"/>
+      <stop offset="55%" stop-color="#2de2f0" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#2de2f0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="iconSignalGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Big Sur squircle: ~824 wide, centered, r ~185 -->
+    <clipPath id="plateClip">
+      <rect x="100" y="100" width="824" height="824" rx="185"/>
+    </clipPath>
+  </defs>
+
+  <!-- Plate -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#iconPlate)"/>
+  <!-- 1px inner hairline edge for the instrument bezel -->
+  <rect x="100.75" y="100.75" width="822.5" height="822.5" rx="184.25" stroke="#232a2d" stroke-width="1.5"/>
+
+  <g clip-path="url(#plateClip)">
+    <!-- hero glow -->
+    <circle cx="512" cy="512" r="430" fill="url(#iconGlow)"/>
+
+    <!-- faint crosshair grid through center -->
+    <g stroke="#1c1c20" stroke-width="1.5">
+      <line x1="100" y1="512" x2="924" y2="512"/>
+      <line x1="512" y1="100" x2="512" y2="924"/>
+    </g>
+
+    <!-- signal-radius outer ring ~20% -->
+    <circle cx="512" cy="512" r="300" stroke="#ffffff" stroke-opacity="0.20" stroke-width="2.5"/>
+    <!-- aperture -->
+    <circle cx="512" cy="512" r="234" stroke="#ffffff" stroke-width="3.5"/>
+
+    <!-- carrier trace -->
+    <line x1="300" y1="512" x2="724" y2="512" stroke="#ffffff" stroke-opacity="0.30" stroke-width="2.5"/>
+
+    <!-- 7-bar envelope 2-5-9-14-9-5-2, baseline y=512, pitch 52, width 18, rx 9 -->
+    <g stroke-linecap="round" stroke-width="18">
+      <line x1="356" y1="483" x2="356" y2="541" stroke="#ffffff"/>
+      <line x1="408" y1="440" x2="408" y2="584" stroke="#ffffff"/>
+      <line x1="460" y1="383" x2="460" y2="641" stroke="#ffffff"/>
+      <line x1="512" y1="312" x2="512" y2="712" stroke="#2de2f0" filter="url(#iconSignalGlow)"/>
+      <line x1="564" y1="383" x2="564" y2="641" stroke="#ffffff"/>
+      <line x1="616" y1="440" x2="616" y2="584" stroke="#ffffff"/>
+      <line x1="668" y1="483" x2="668" y2="541" stroke="#ffffff"/>
+    </g>
+
+    <!-- reticle corner ticks inside the plate -->
+    <g stroke="#8a8f98" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.5">
+      <path d="M168 200 L168 168 L200 168"/>
+      <path d="M856 824 L856 856 L824 856"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg width="880" height="260" viewBox="0 0 880 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SONA">
+  <title>SONA — wordmark lockup</title>
+  <defs>
+    <filter id="wmGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- ============ SIGNAL MARK (left, cap-height) ============ -->
+  <g transform="translate(40, 56)">
+    <!-- aperture -->
+    <circle cx="74" cy="74" r="70" stroke="#ffffff" stroke-width="2"/>
+    <!-- carrier trace -->
+    <line x1="20" y1="74" x2="128" y2="74" stroke="#ffffff" stroke-opacity="0.30" stroke-width="1.5"/>
+    <!-- 7-bar envelope 2-5-9-14-9-5-2, baseline y=74, pitch 14, width 6, rx 3 -->
+    <g stroke-linecap="round" stroke-width="6">
+      <line x1="32"  y1="66"  x2="32"  y2="82"  stroke="#ffffff"/>
+      <line x1="46"  y1="55"  x2="46"  y2="93"  stroke="#ffffff"/>
+      <line x1="60"  y1="40"  x2="60"  y2="108" stroke="#ffffff"/>
+      <line x1="74"  y1="24"  x2="74"  y2="124" stroke="#2de2f0" filter="url(#wmGlow)"/>
+      <line x1="88"  y1="40"  x2="88"  y2="108" stroke="#ffffff"/>
+      <line x1="102" y1="55"  x2="102" y2="93"  stroke="#ffffff"/>
+      <line x1="116" y1="66"  x2="116" y2="82"  stroke="#ffffff"/>
+    </g>
+  </g>
+
+  <!-- 1px vertical rule separating mark from wordmark -->
+  <line x1="216" y1="60" x2="216" y2="148" stroke="#1c1c20" stroke-width="2"/>
+
+  <!-- ============ WORDMARK ============ -->
+  <!-- Helvetica Neue Medium, all-caps, tracking 0.18em. S,N,A = fg white, O = Signal Cyan (the aperture/signal lighting up) -->
+  <text x="244" y="138"
+        font-family="'Helvetica Neue', -apple-system, system-ui, Arial, sans-serif"
+        font-size="92" font-weight="500" letter-spacing="16.5">
+    <tspan fill="#ffffff">S</tspan><tspan fill="#2de2f0" filter="url(#wmGlow)">O</tspan><tspan fill="#ffffff">NA</tspan>
+  </text>
+
+  <!-- Nameplate rule: 1px hairline directly beneath the wordmark -->
+  <line x1="244" y1="172" x2="840" y2="172" stroke="#1c1c20" stroke-width="2"/>
+
+  <!-- Mono designation riding the rule -->
+  <text x="244" y="200"
+        font-family="ui-monospace, 'SF Mono', Menlo, monospace"
+        font-size="20" font-weight="400" letter-spacing="3.2" fill="#8a8f98">PROGRAM 01 · &#8997;SPACE · v0.1.0</text>
+</svg>

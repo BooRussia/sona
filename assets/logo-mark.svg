@@ -1,0 +1,47 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sona signal mark">
+  <title>Sona — The Signal Lock</title>
+  <defs>
+    <!-- Single-stop cyan glow: the only sanctioned enhancement -->
+    <filter id="signalGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Signal-radius marker: outer concentric ring at ~20% opacity -->
+  <circle cx="256" cy="256" r="232" stroke="#ffffff" stroke-opacity="0.20" stroke-width="2"/>
+
+  <!-- Listening aperture: 1px hairline circle (orb) -->
+  <circle cx="256" cy="256" r="180" stroke="#ffffff" stroke-width="2.5"/>
+
+  <!-- Reticle ticks: two corner ticks imply a lock-on -->
+  <g stroke="#ffffff" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round">
+    <path d="M44 84 L44 64 L64 64"/>
+    <path d="M468 428 L468 448 L448 448"/>
+  </g>
+
+  <!-- Carrier trace: single hairline through the bar midpoints -->
+  <line x1="100" y1="256" x2="412" y2="256" stroke="#ffffff" stroke-opacity="0.30" stroke-width="2"/>
+
+  <!-- Voice envelope: 7 round-capped bars, symmetric STT level meter 2-5-9-14-9-5-2.
+       Shared baseline at center (y=256). Pitch 40px on an 8px grid. Bar width 14, rx 7. -->
+  <g stroke-linecap="round" stroke-width="14">
+    <!-- 2 : ±56 -> half-height scaled. base unit 11px/level -->
+    <line x1="136" y1="234" x2="136" y2="278" stroke="#ffffff"/>
+    <!-- 5 -->
+    <line x1="176" y1="201" x2="176" y2="311" stroke="#ffffff"/>
+    <!-- 9 -->
+    <line x1="216" y1="157" x2="216" y2="355" stroke="#ffffff"/>
+    <!-- 14 : tallest, Signal Cyan, with glow -->
+    <line x1="256" y1="102" x2="256" y2="410" stroke="#2de2f0" filter="url(#signalGlow)"/>
+    <!-- 9 -->
+    <line x1="296" y1="157" x2="296" y2="355" stroke="#ffffff"/>
+    <!-- 5 -->
+    <line x1="336" y1="201" x2="336" y2="311" stroke="#ffffff"/>
+    <!-- 2 -->
+    <line x1="376" y1="234" x2="376" y2="278" stroke="#ffffff"/>
+  </g>
+</svg>

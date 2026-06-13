@@ -1,0 +1,16 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sona">
+  <title>Sona favicon</title>
+  <!-- Accent-on-black rounded square -->
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#000000"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" stroke="#232a2d" stroke-width="1.5"/>
+
+  <!-- 5 bars, simplified envelope 5-9-14-9-5, center cyan. Baseline y=32.
+       At 16px the circle and carrier are dropped for legibility. Bar width 6, rx 3, pitch 11. -->
+  <g stroke-linecap="round" stroke-width="6">
+    <line x1="10" y1="25" x2="10" y2="39" stroke="#ffffff"/>
+    <line x1="21" y1="19" x2="21" y2="45" stroke="#ffffff"/>
+    <line x1="32" y1="12" x2="32" y2="52" stroke="#2de2f0"/>
+    <line x1="43" y1="19" x2="43" y2="45" stroke="#ffffff"/>
+    <line x1="54" y1="25" x2="54" y2="39" stroke="#ffffff"/>
+  </g>
+</svg>
