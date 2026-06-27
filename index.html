@@ -396,50 +396,10 @@
     <h2 class="download__title">DOWNLOAD FOR macOS</h2>
     <p class="download__req mono">APPLE SILICON · macOS 14+ · v0.1.0 · ~1.1MB</p>
 
-    <!-- EMAIL GATE — capture first, then the download starts. The form POSTs to
-         the Supabase subscribe function; on success the .zip download fires
-         programmatically (see app.js → gate()). No email is ever sent by us. -->
-    <form class="gate" id="gateForm" novalidate>
-      <label class="gate__label mono" for="gateEmail">ENTER EMAIL TO RECEIVE THE BUILD</label>
-      <div class="gate__row">
-        <input
-          class="gate__input"
-          id="gateEmail"
-          name="email"
-          type="email"
-          inputmode="email"
-          autocomplete="email"
-          autocapitalize="off"
-          spellcheck="false"
-          placeholder="you@domain.com"
-          aria-describedby="gateStatus"
-          required
-        />
-        <button class="pill pill--accent pill--lg gate__submit" type="submit" id="gateSubmit">
-          <span class="pill__dot" aria-hidden="true"></span><span class="gate__submit-label">Get Sona</span>
-        </button>
-      </div>
+    <a class="pill pill--accent pill--lg" href="./downloads/Sona.zip" download>
+      <span class="pill__dot" aria-hidden="true"></span>Download for macOS
+    </a>
 
-      <!-- honeypot: humans never see it, bots fill it. Value is sent as-is. -->
-      <div class="gate__hp" aria-hidden="true">
-        <label for="company">Company</label>
-        <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
-      </div>
-
-      <p class="gate__status mono" id="gateStatus" role="status" aria-live="polite"></p>
-    </form>
-
-    <!-- success panel — revealed after a successful subscribe -->
-    <div class="gate__success" id="gateSuccess" hidden>
-      <p class="gate__success-line">You're on the list. Your download is starting…</p>
-      <p class="gate__success-sub mono">
-        Download didn't start?
-        <a id="gateManual" href="./downloads/Sona.zip" download>Click here</a>
-      </p>
-    </div>
-
-    <!-- programmatic trigger for the download (no user-visible chrome) -->
-    <a id="gateTrigger" href="./downloads/Sona.zip" download hidden aria-hidden="true" tabindex="-1"></a>
 
     <div class="download__specs">
       <div class="tcell"><span class="tcell__label mono">VERSION</span><span class="tcell__value mono">0.1.0</span></div>
